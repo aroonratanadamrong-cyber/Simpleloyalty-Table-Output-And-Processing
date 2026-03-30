@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Table Output & Processing</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Table Output &amp; Processing</h1>
+        <p class="subhead">
+          Data is loaded from <code>Table_Input.csv</code> at runtime (not hardcoded).
+        </p>
+      </header>
+
+      <section aria-labelledby="table1-title" class="card">
+        <div class="cardHeader">
+          <h2 id="table1-title">Table 1</h2>
+          <div class="meta">
+            <span id="status" class="status" aria-live="polite">Loading…</span>
+          </div>
+        </div>
+        <div class="tableWrap" role="region" aria-label="Table 1 data" tabindex="0">
+          <table id="table1" class="table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="table2-title" class="card">
+        <div class="cardHeader">
+          <h2 id="table2-title">Table 2</h2>
+          <p class="hint">
+            Values are computed from Table 1:
+            <code>Alpha = A5 + A20</code>,
+            <code>Beta = A15 / A7</code>,
+            <code>Charlie = A13 * A12</code>
+          </p>
+        </div>
+        <div class="tableWrap" role="region" aria-label="Table 2 computed values" tabindex="0">
+          <table id="table2" class="table table2">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Alpha</td>
+                <td id="alpha">—</td>
+              </tr>
+              <tr>
+                <td>Beta</td>
+                <td id="beta">—</td>
+              </tr>
+              <tr>
+                <td>Charlie</td>
+                <td id="charlie">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Loads the JS that fetches the CSV, renders Table 1, and computes Table 2 -->
+    <script src="./script.js" defer></script>
+  </body>
+</html>
